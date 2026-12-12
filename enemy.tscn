@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://qr33ocw6eky"]
+
+[ext_resource type="Script" uid="uid://cr5sqfdd1fnw3" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://cpce3nfp3a312" path="res://vampire.png" id="1_7k104"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_83jit"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_83jit"]
+radius = 14.008735
+
+[node name="Enemy" type="CharacterBody2D" unique_id=2070657605]
+script = ExtResource("1_4gyqm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=121743835]
+shape = SubResource("CapsuleShape2D_83jit")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=505932334]
+texture = ExtResource("1_7k104")
+
+[node name="DetectionZone" type="Area2D" parent="." unique_id=1579128515]
+position = Vector2(2, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionZone" unique_id=562653737]
+scale = Vector2(2, 2.0217392)
+shape = SubResource("CircleShape2D_83jit")
+
+[connection signal="body_entered" from="DetectionZone" to="." method="_on_detection_zone_body_entered"]
+[connection signal="body_exited" from="DetectionZone" to="." method="_on_detection_zone_body_exited"]

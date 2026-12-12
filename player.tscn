@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bvx5mx36mdxhc"]
+
+[ext_resource type="Texture2D" uid="uid://dx3cvj3p37ifd" path="res://bishop.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://djxmoxb4ytc81" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="PackedScene" uid="uid://droqlj6gq2ff3" path="res://bullet.tscn" id="2_i3pqv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_83jit"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_4flbx")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_83jit"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=54811798 groups=["Player"]]
+script = ExtResource("1_onrkg")
+bullet_scene = ExtResource("2_i3pqv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=779369776]
+sprite_frames = SubResource("SpriteFrames_83jit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1527941327]
+shape = SubResource("RectangleShape2D_83jit")

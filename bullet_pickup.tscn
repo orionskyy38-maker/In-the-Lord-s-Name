@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d1y82i4i535um"]
+
+[ext_resource type="Script" uid="uid://b06irtxq3g6l8" path="res://bullet_pickup.gd" id="1_ihw3h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_83jit"]
+
+[node name="Area2D" type="Area2D" unique_id=1364794908]
+script = ExtResource("1_ihw3h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1830382749]
+shape = SubResource("RectangleShape2D_83jit")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=266106933]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
